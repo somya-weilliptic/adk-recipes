@@ -2,11 +2,15 @@ from __future__ import annotations
 
 import weil_ai
 from google.adk.agents import Agent
-from google.adk.apps import App
 from google.adk.models.lite_llm import LiteLlm
 from google.adk.tools.function_tool import FunctionTool
 
-from app.config import AGENT_MODEL, WEIL_AGENT_IDENTITY, WEIL_SERVICE
+from app.config import (
+    AGENT_MODEL,
+    WEIL_AGENT_IDENTITY,
+    WEIL_AGENT_SECRET_KEY,
+    WEIL_SERVICE,
+)
 
 
 @weil_ai.secured_user(WEIL_SERVICE)
@@ -50,7 +54,9 @@ close_agent = Agent(
 )
 
 
-@weil_ai.agent(identity=WEIL_AGENT_IDENTITY, verify=False)
+@weil_ai.agent(
+    identity=WEIL_AGENT_IDENTITY, secret_key=WEIL_AGENT_SECRET_KEY, verify=False
+)
 def create_root_agent() -> Agent:
     return Agent(
         name="sub_agents",
@@ -68,4 +74,4 @@ weil_root_agent.setup_secure_a2a()
 root_agent = weil_root_agent.inner_agent
 a2a_app = weil_root_agent.to_secure_a2a(host="127.0.0.1", port=8002)
 
-app = App(root_agent=root_agent, name="app")
+app = weil_root_agent.app()

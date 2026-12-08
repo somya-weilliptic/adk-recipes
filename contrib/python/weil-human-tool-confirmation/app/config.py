@@ -25,3 +25,5 @@ WEIL_SERVICE = os.getenv("WEIL_SERVICE", "engg.acme")
 
 # LiteLLM model id the agent runs on.
 AGENT_MODEL = os.getenv("AGENT_MODEL", "openai/gpt-4o")
+
+WEIL_AGENT_SECRET_KEY = os.getenv("WEIL_AGENT_SECRET_KEY")

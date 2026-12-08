@@ -119,7 +119,7 @@ This project uses the [`weil-ai`](https://pypi.org/project/weil-ai/) package. Ru
    cp adk_team/adk_documentation/.env.example adk_team/adk_documentation/.env
    ```
 
-   Variables it needs: `WEIL_ADK_TEAM_AGENT_IDENTITY`, `OPENAI_API_KEY`, `GITHUB_TOKEN`.
+   Variables it needs: `WEIL_ADK_TEAM_AGENT_IDENTITY`, `WEIL_ADK_TEAM_AGENT_SECRET_KEY`, `OPENAI_API_KEY`, `GITHUB_TOKEN`.
 
 3. `WEIL_ADK_TEAM_AGENT_IDENTITY` must be a real identity registered on WeilChain. The placeholder `weil_xxxx` is rejected at startup. `WEIL_ADK_TEAM_SERVICE` (default `engg.acme`) and `WEIL_ADK_TEAM_MODEL` (default `openai/gpt-5.1`) can be overridden; they are defined in `adk_team/config.py`.
 

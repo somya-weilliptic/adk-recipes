@@ -3,7 +3,6 @@ import random
 
 import weil_ai
 from google.adk.agents.llm_agent import Agent
-from google.adk.apps import App
 from google.adk.examples.example import Example
 from google.adk.models.lite_llm import LiteLlm
 from google.adk.tools.example_tool import ExampleTool
@@ -14,6 +13,10 @@ from google.genai import types
 ROLL_AGENT_IDENTITY = os.getenv("ROLL_AGENT_IDENTITY", "weil_xxxx")
 PRIME_AGENT_IDENTITY = os.getenv("PRIME_AGENT_IDENTITY", "weil_xxxx")
 ROOT_AGENT_IDENTITY = os.getenv("ROOT_AGENT_IDENTITY", "weil_xxxx")
+
+ROLL_AGENT_SECRET_KEY = os.getenv("ROLL_AGENT_SECRET_KEY")
+PRIME_AGENT_SECRET_KEY = os.getenv("PRIME_AGENT_SECRET_KEY")
+ROOT_AGENT_SECRET_KEY = os.getenv("ROOT_AGENT_SECRET_KEY")
 
 WEIL_IT_SERVICE = os.getenv("WEIL_IT_SERVICE", "it.acme")
 WEIL_HR_SERVICE = os.getenv("WEIL_HR_SERVICE", "hr.acme")
@@ -29,7 +32,9 @@ async def roll_die(sides: int) -> int:
     return random.randint(1, sides)  # noqa: S311 -- dice roll, not cryptographic
 
 
-@weil_ai.agent(identity=ROLL_AGENT_IDENTITY, verify=False)
+@weil_ai.agent(
+    identity=ROLL_AGENT_IDENTITY, secret_key=ROLL_AGENT_SECRET_KEY, verify=False
+)
 def create_roll_agent() -> Agent:
     return Agent(
         name="roll_agent",
@@ -121,7 +126,11 @@ example_tool = ExampleTool(
 )
 
 
-@weil_ai.agent(identity=PRIME_AGENT_IDENTITY, verify=False)
+@weil_ai.agent(
+    identity=PRIME_AGENT_IDENTITY,
+    secret_key=PRIME_AGENT_SECRET_KEY,
+    verify=False,
+)
 def create_prime_agent() -> Agent:
     return Agent(
         name="prime_agent",
@@ -149,7 +158,9 @@ def create_prime_agent() -> Agent:
 weil_prime_agent = create_prime_agent()
 
 
-@weil_ai.agent(identity=ROOT_AGENT_IDENTITY, verify=False)
+@weil_ai.agent(
+    identity=ROOT_AGENT_IDENTITY, secret_key=ROOT_AGENT_SECRET_KEY, verify=False
+)
 def create_root_agent() -> Agent:
     return Agent(
         name="root_agent",
@@ -185,4 +196,4 @@ weil_root_agent.setup_secure_a2a(service="finance.acme")
 root_agent = weil_root_agent.inner_agent
 a2a_app = weil_root_agent.to_secure_a2a(host="127.0.0.1", port=8001)
 
-app = App(root_agent=root_agent, name="app")
+app = weil_root_agent.app()

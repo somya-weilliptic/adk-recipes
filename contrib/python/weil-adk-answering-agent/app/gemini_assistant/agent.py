@@ -24,6 +24,7 @@ from google.oauth2 import service_account
 
 from app.config import (
     WEIL_ADK_TEAM_AGENT_IDENTITY,
+    WEIL_ADK_TEAM_AGENT_SECRET_KEY,
     WEIL_ADK_TEAM_MODEL,
     WEIL_ADK_TEAM_SERVICE,
 )
@@ -85,7 +86,11 @@ def search_gemini_api_docs(queries: list[str]) -> dict[str, Any]:
     return {"status": "success", "results": results}
 
 
-@weil_ai.agent(identity=WEIL_ADK_TEAM_AGENT_IDENTITY, verify=False)
+@weil_ai.agent(
+    identity=WEIL_ADK_TEAM_AGENT_IDENTITY,
+    secret_key=WEIL_ADK_TEAM_AGENT_SECRET_KEY,
+    verify=False,
+)
 def create_root_agent() -> Agent:
     return Agent(
         model=LiteLlm(model=WEIL_ADK_TEAM_MODEL),

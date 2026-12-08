@@ -18,11 +18,11 @@ from typing import Any
 import requests
 import weil_ai
 from google.adk import Agent
-from google.adk.apps import App
 from google.adk.models.lite_llm import LiteLlm
 
 from app.config import (
     WEIL_ADK_TEAM_AGENT_IDENTITY,
+    WEIL_ADK_TEAM_AGENT_SECRET_KEY,
     WEIL_ADK_TEAM_MODEL,
     WEIL_ADK_TEAM_SERVICE,
 )
@@ -142,7 +142,11 @@ def list_comments_on_issue(issue_number: int) -> dict[str, Any]:
     return {"status": "success", "comments": response}
 
 
-@weil_ai.agent(identity=WEIL_ADK_TEAM_AGENT_IDENTITY, verify=False)
+@weil_ai.agent(
+    identity=WEIL_ADK_TEAM_AGENT_IDENTITY,
+    secret_key=WEIL_ADK_TEAM_AGENT_SECRET_KEY,
+    verify=False,
+)
 def create_root_agent() -> Agent:
     return Agent(
         model=LiteLlm(model=WEIL_ADK_TEAM_MODEL),
@@ -258,4 +262,4 @@ weil_root_agent = create_root_agent()
 weil_root_agent.setup_secure_a2a()
 root_agent = weil_root_agent.inner_agent
 
-app = App(root_agent=root_agent, name="app")
+app = weil_root_agent.app()

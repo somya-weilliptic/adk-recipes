@@ -17,7 +17,11 @@ import weil_ai
 from google.adk import Agent
 from google.adk.models.lite_llm import LiteLlm
 
-from app.config import WEIL_ADK_TEAM_AGENT_IDENTITY, WEIL_ADK_TEAM_MODEL
+from app.config import (
+    WEIL_ADK_TEAM_AGENT_IDENTITY,
+    WEIL_ADK_TEAM_AGENT_SECRET_KEY,
+    WEIL_ADK_TEAM_MODEL,
+)
 from app.settings import (
     CODE_OWNER,
     CODE_REPO,
@@ -46,7 +50,11 @@ else:
     )
 
 
-@weil_ai.agent(identity=WEIL_ADK_TEAM_AGENT_IDENTITY, verify=False)
+@weil_ai.agent(
+    identity=WEIL_ADK_TEAM_AGENT_IDENTITY,
+    secret_key=WEIL_ADK_TEAM_AGENT_SECRET_KEY,
+    verify=False,
+)
 def create_root_agent() -> Agent:
     return Agent(
         model=LiteLlm(model=WEIL_ADK_TEAM_MODEL),

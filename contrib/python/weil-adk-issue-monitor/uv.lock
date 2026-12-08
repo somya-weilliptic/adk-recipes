@@ -4519,8 +4519,8 @@ requires-dist = [
     { name = "python-dateutil", specifier = ">=2.9.0" },
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "requests", specifier = ">=2.32.0" },
-    { name = "weil-ai", specifier = ">=0.1.1" },
-    { name = "weil-wallet", specifier = ">=0.1.1" },
+    { name = "weil-ai", specifier = ">=0.1.2" },
+    { name = "weil-wallet", specifier = ">=0.1.2" },
 ]
 
 [package.metadata.requires-dev]
@@ -4528,21 +4528,21 @@ dev = [{ name = "pytest", specifier = ">=8.3.5" }]
 
 [[package]]
 name = "weil-ai"
-version = "0.1.1"
+version = "0.1.2"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "httpx" },
     { name = "mcp" },
     { name = "weil-wallet" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b8/c0/4ee6f0fe4298ea67903a0c8ac6018175d79d9cfce04dddf14daaa68db28e/weil_ai-0.1.1.tar.gz", hash = "sha256:b6843ab31a927af29dc8a993574d55347d92d80265b46d1b458448f5d215cb1b", size = 48253, upload-time = "2026-11-04T09:28:14.045Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7e/91/c094b0ef223b3e992dbc9521d3dfad5a84aeba028152ced8e6108ce1d964/weil_ai-0.1.2.tar.gz", hash = "sha256:873c5cc9e6d6b98f85c051a3f01c6741bf22ca4b2440c2846cedee0c60553825", size = 61811, upload-time = "2026-12-07T08:18:01.321Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dc/52/a992b902c0b09b3c71b73e64f86610e1db342e001112a8f683c81c9d7d9c/weil_ai-0.1.1-py3-none-any.whl", hash = "sha256:a5d0ad1269a0d290dd274a6472094e6a6cba99b3daa92bfd837278d69f18584f", size = 52645, upload-time = "2026-11-04T09:28:12.888Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/ad/6c77dfc7981328f3cc68e1f9b63564a716b999d42cc4de589c12d88875ff/weil_ai-0.1.2-py3-none-any.whl", hash = "sha256:0d925ef86773eafb380f1cca1d51d27e8e9367c6178431c6661a0d8dfdd440e5", size = 66872, upload-time = "2026-12-07T08:17:59.38Z" },
 ]
 
 [[package]]
 name = "weil-wallet"
-version = "0.1.1"
+version = "0.1.2"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "bip-utils" },
@@ -4550,9 +4550,9 @@ dependencies = [
     { name = "eth-hash", extra = ["pycryptodome"] },
     { name = "httpx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8d/fd/8c3aa5247e0906525e07856fb330c9a39eec160a782d420052f21ec887a9/weil_wallet-0.1.1.tar.gz", hash = "sha256:b3541501d5f73f3a190b737960ebe311600d05c41995a88c5f699d58ecfdc59c", size = 41634, upload-time = "2026-11-04T09:28:06.787Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bd/76/9d32a9ae3fdcbb538d0cd3db84fcbf7a3e234570e88a7812fc56091fe61c/weil_wallet-0.1.2.tar.gz", hash = "sha256:b876c233b498b626860f041defd30d2039ea6a9192dece5f8f14b95d5c914f44", size = 41788, upload-time = "2026-12-07T08:17:43.227Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b4/d6/53f56a251553883f3477d82fe6caabbcdafe1e5ad688c832a67dd69493cf/weil_wallet-0.1.1-py3-none-any.whl", hash = "sha256:3d66bde6da6104fd0a007c16f8b07208be94003b83287a923ba3a1b3b3e81d83", size = 48437, upload-time = "2026-11-04T09:28:05.129Z" },
+    { url = "https://files.pythonhosted.org/packages/3b/7b/e454a6c4bbf7141290add67629367b217456b3f796b803da704d438610b3/weil_wallet-0.1.2-py3-none-any.whl", hash = "sha256:725477bc7054191b8a9940733766b16fdc9846f30789b1d5aef78581693cd3cb", size = 48727, upload-time = "2026-12-07T08:17:41.256Z" },
 ]
 
 [[package]]

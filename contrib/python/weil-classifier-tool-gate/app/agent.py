@@ -20,11 +20,15 @@ from typing import Any
 
 import weil_ai
 from google.adk import Agent
-from google.adk.apps import App
 from google.adk.labs.classifiers import LlmClassifier
 from google.adk.models.lite_llm import LiteLlm
 
-from app.config import AGENT_MODEL, WEIL_AGENT_IDENTITY, WEIL_SERVICE
+from app.config import (
+    AGENT_MODEL,
+    WEIL_AGENT_IDENTITY,
+    WEIL_AGENT_SECRET_KEY,
+    WEIL_SERVICE,
+)
 from app.tool_gate import create_tool_gate_callback
 
 _db = sqlite3.connect(":memory:", check_same_thread=False)
@@ -75,7 +79,9 @@ tool_gate = create_tool_gate_callback(
 )
 
 
-@weil_ai.agent(identity=WEIL_AGENT_IDENTITY, verify=False)
+@weil_ai.agent(
+    identity=WEIL_AGENT_IDENTITY, secret_key=WEIL_AGENT_SECRET_KEY, verify=False
+)
 def create_root_agent() -> Agent:
     return Agent(
         name="customer_db_assistant",
@@ -92,7 +98,6 @@ def create_root_agent() -> Agent:
 
 weil_root_agent = create_root_agent()
 weil_root_agent.setup_secure_a2a()
-root_agent = weil_root_agent.inner_agent
+# ADK loads `app` (checked before `root_agent`), so no separate root_agent.
+app = weil_root_agent.app()
 a2a_app = weil_root_agent.to_secure_a2a(host="127.0.0.1", port=8006)
-
-app = App(root_agent=root_agent, name="app")

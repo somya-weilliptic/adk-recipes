@@ -41,7 +41,11 @@ from google.adk.models.lite_llm import LiteLlm
 from google.adk.tools.exit_loop_tool import exit_loop
 from google.adk.tools.tool_context import ToolContext
 
-from app.config import WEIL_ADK_TEAM_AGENT_IDENTITY, WEIL_ADK_TEAM_MODEL
+from app.config import (
+    WEIL_ADK_TEAM_AGENT_IDENTITY,
+    WEIL_ADK_TEAM_AGENT_SECRET_KEY,
+    WEIL_ADK_TEAM_MODEL,
+)
 from app.settings import (
     CODE_OWNER,
     CODE_REPO,
@@ -598,7 +602,11 @@ resume_pipeline = SequentialAgent(
 # =============================================================================
 
 
-@weil_ai.agent(identity=WEIL_ADK_TEAM_AGENT_IDENTITY, verify=False)
+@weil_ai.agent(
+    identity=WEIL_ADK_TEAM_AGENT_IDENTITY,
+    secret_key=WEIL_ADK_TEAM_AGENT_SECRET_KEY,
+    verify=False,
+)
 def create_root_agent() -> Agent:
     return Agent(
         model=WEIL_TEAM_LLM,

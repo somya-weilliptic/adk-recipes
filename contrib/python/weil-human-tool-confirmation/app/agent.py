@@ -14,13 +14,18 @@
 
 import weil_ai
 from google.adk import Agent
-from google.adk.apps import App, ResumabilityConfig
+from google.adk.apps import ResumabilityConfig
 from google.adk.models.lite_llm import LiteLlm
 from google.adk.tools.function_tool import FunctionTool
 from google.adk.tools.tool_context import ToolContext
 from google.genai import types
 
-from app.config import AGENT_MODEL, WEIL_AGENT_IDENTITY, WEIL_SERVICE
+from app.config import (
+    AGENT_MODEL,
+    WEIL_AGENT_IDENTITY,
+    WEIL_AGENT_SECRET_KEY,
+    WEIL_SERVICE,
+)
 
 
 @weil_ai.secured_user(WEIL_SERVICE)
@@ -84,7 +89,9 @@ def request_time_off(days: int, tool_context: ToolContext):
     }
 
 
-@weil_ai.agent(identity=WEIL_AGENT_IDENTITY, verify=False)
+@weil_ai.agent(
+    identity=WEIL_AGENT_IDENTITY, secret_key=WEIL_AGENT_SECRET_KEY, verify=False
+)
 def create_root_agent() -> Agent:
     return Agent(
         name="time_off_agent",
@@ -115,11 +122,5 @@ weil_root_agent.setup_secure_a2a()
 root_agent = weil_root_agent.inner_agent
 a2a_app = weil_root_agent.to_secure_a2a(host="127.0.0.1", port=8008)
 
-app = App(
-    name="human_tool_confirmation",
-    root_agent=root_agent,
-    # Set the resumability config to enable resumability.
-    resumability_config=ResumabilityConfig(
-        is_resumable=True,
-    ),
-)
+app = weil_root_agent.app()
+app.resumability_config = ResumabilityConfig(is_resumable=True)

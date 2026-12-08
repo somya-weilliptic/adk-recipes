@@ -18,7 +18,7 @@ Before you run this recipe you need to set up your organization, create a subgro
 
 This recipe has three agents, so add three agents (root, roll and prime) and put their identities in `ROOT_AGENT_IDENTITY`, `ROLL_AGENT_IDENTITY` and `PRIME_AGENT_IDENTITY` (see [Setup](#setup)). `WEIL_IT_SERVICE` (default `it.acme`) and `WEIL_HR_SERVICE` (default `hr.acme`) are the services the dice and prime-check tools are secured for; set them to your own subgroups if they differ.
 
-The identity is a live credential: anyone who has it can sign as the agent. Keep it in `.env` and never commit it.
+Save the matching authentication secret key for each identity in `.env` and keep the file private.
 
 ### Setup
 
@@ -28,21 +28,22 @@ The identity is a live credential: anyone who has it can sign as the agent. Keep
    uv sync
    ```
 
-2. Create the env file and fill in the values:
+2. Copy `.env.example` to `.env`.
 
    ```bash
    cp .env.example .env
    ```
 
-   Variables you must set: `OPENAI_API_KEY`, `ROLL_AGENT_IDENTITY`, `PRIME_AGENT_IDENTITY`, `ROOT_AGENT_IDENTITY`. The other variables in the file have working defaults.
-
-3. Put your values in `.env`. Only these need to change; leave the rest as they are:
+3. **Required for the default setup.** Replace each placeholder below with your own value in `.env`.
 
    ```dotenv
    OPENAI_API_KEY=<your-openai-api-key>
    ROLL_AGENT_IDENTITY=weil_<your-identity>
+   ROLL_AGENT_SECRET_KEY=<your-roll-agent-auth-secret-key>
    PRIME_AGENT_IDENTITY=weil_<your-identity>
+   PRIME_AGENT_SECRET_KEY=<your-prime-agent-auth-secret-key>
    ROOT_AGENT_IDENTITY=weil_<your-identity>
+   ROOT_AGENT_SECRET_KEY=<your-root-agent-auth-secret-key>
    ```
 
    The three `*_AGENT_IDENTITY` values must be real Weilliptic identities; the placeholder `weil_xxxx` is rejected. `WEIL_IT_SERVICE` (default `it.acme`), `WEIL_HR_SERVICE` (default `hr.acme`) and `AGENT_MODEL` (default `openai/gpt-4o`) can be overridden in `.env`; they are read in `app/agent.py`.
@@ -62,14 +63,15 @@ The identity is a live credential: anyone who has it can sign as the agent. Keep
 
 ### Environment variables
 
-Set these in `.env`; everything else has a working default.
-
 | Variable | Description |
 | :-- | :-- |
 | `OPENAI_API_KEY` | OpenAI API key, read by LiteLLM for `openai/...` models. |
 | `ROLL_AGENT_IDENTITY` | Weilliptic identity of the roll agent. |
+| `ROLL_AGENT_SECRET_KEY` | Hex-encoded authentication secret key for this identity. |
 | `PRIME_AGENT_IDENTITY` | Weilliptic identity of the prime agent. |
+| `PRIME_AGENT_SECRET_KEY` | Hex-encoded authentication secret key for this identity. |
 | `ROOT_AGENT_IDENTITY` | Weilliptic identity of the root agent. |
+| `ROOT_AGENT_SECRET_KEY` | Hex-encoded authentication secret key for this identity. |
 
 ### Run locally
 

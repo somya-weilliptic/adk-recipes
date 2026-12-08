@@ -149,7 +149,7 @@ Before you run this recipe you need to set up your organization, create a subgro
 
 Put the identity in `WEIL_ADK_TEAM_AGENT_IDENTITY` (see [Setup](#setup)). `WEIL_ADK_TEAM_SERVICE` defaults to `engg.acme`, the example subgroup in the guide; set it to your own subgroup if you named it differently.
 
-The identity is a live credential: anyone who has it can sign as the agent. Keep it in `.env` and never commit it.
+Save the matching authentication secret key for each identity in `.env` and keep the file private.
 
 ### Setup
 
@@ -159,21 +159,25 @@ The identity is a live credential: anyone who has it can sign as the agent. Keep
    uv sync
    ```
 
-2. Create the env file and fill in the values:
+2. Copy `.env.example` to `.env`.
 
    ```bash
    cp .env.example .env
    ```
 
-   Variables you must set: `WEIL_ADK_TEAM_AGENT_IDENTITY`, `OPENAI_API_KEY`, `GITHUB_TOKEN`, `VERTEXAI_DATASTORE_ID`, `GEMINI_API_DATASTORE_ID`, `ADK_GCP_SA_KEY`. The other variables in the file have working defaults.
-
-3. Put your values in `.env`. Only these need to change; leave the rest as they are:
+3. **Required for the default setup.** Replace each placeholder below with your own value in `.env`.
 
    ```dotenv
    WEIL_ADK_TEAM_AGENT_IDENTITY=weil_<your-identity>
+   WEIL_ADK_TEAM_AGENT_SECRET_KEY=<your-agent-auth-secret-key>
    OPENAI_API_KEY=<your-openai-api-key>
    GITHUB_TOKEN=<your-github-token>
    VERTEXAI_DATASTORE_ID=<your-value>
+   ```
+
+   To enable the Gemini API docs search, also set these values.
+
+   ```dotenv
    GEMINI_API_DATASTORE_ID=<your-value>
    ADK_GCP_SA_KEY=<your-value>
    ```
@@ -195,11 +199,10 @@ The identity is a live credential: anyone who has it can sign as the agent. Keep
 
 ### Environment variables
 
-Set these in `.env`; everything else has a working default.
-
 | Variable | Description |
 | :-- | :-- |
 | `WEIL_ADK_TEAM_AGENT_IDENTITY` | Weilliptic identity of the agent (`weil_<token>`). |
+| `WEIL_ADK_TEAM_AGENT_SECRET_KEY` | Hex-encoded authentication secret key for this identity. |
 | `OPENAI_API_KEY` | OpenAI API key, read by LiteLLM for `openai/...` models. |
 | `GITHUB_TOKEN` | GitHub personal access token with read and write permissions for Discussions. |
 | `VERTEXAI_DATASTORE_ID` | Full Vertex AI Search datastore ID of the knowledge base: `projects/{project_number}/locations/{location}/collections/{collection}/dataStores/{datastore_id}`. |

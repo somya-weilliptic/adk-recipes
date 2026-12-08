@@ -13,32 +13,24 @@
 # limitations under the License.
 """Runnability tests for the recipe."""
 
-import os
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
 from weil_wallet.wallet import PrivateKey, Wallet
 
-# Values the recipe's settings require at import time.
-_ENV = {
-    "VERTEXAI_DATASTORE_ID": "projects/p/locations/global/collections/c/dataStores/d"
-}
 
-
-def test_agent_runnability() -> None:
+def test_agent_runnability(monkeypatch) -> None:
     """Verify agent.py imports and defines the expected globals."""
-    # `@weil_ai.agent(identity=...)` resolves the agent's wallet from the
-    # Sentinel node at import time. Stub that lookup with a throwaway offline
-    # wallet so the test needs no network and no real identity.
-    offline_wallet = Wallet.from_private_key_and_address(
+    monkeypatch.setenv(
+        "VERTEXAI_DATASTORE_ID",
+        "projects/p/locations/global/collections/c/dataStores/d",
+    )
+    monkeypatch.setenv("WEIL_ADK_TEAM_AGENT_SECRET_KEY", "a1b2c3d4e5f6xxxxxxx")
+    wallet = Wallet.from_private_key_and_address(
         PrivateKey.from_hex("11" * 32), "0x" + "11" * 20
     )
-    with (
-        patch.dict(os.environ, _ENV),
-        patch(
-            "weil_wallet.WeilClient.get_agent_wallet",
-            new=AsyncMock(return_value=offline_wallet),
-        ),
-    ):
+
+    with patch("weil_wallet.WeilClient.get_agent_wallet", return_value=wallet):
         import app.agent
 
     assert app.agent.root_agent is not None
+    assert app.agent.app is not None

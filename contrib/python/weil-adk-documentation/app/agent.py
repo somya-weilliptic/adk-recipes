@@ -5,10 +5,9 @@ The release analyzer is a second, independent agent in
 ``python -m app.adk_release_analyzer.main``.
 """
 
-from google.adk.apps import App
-
 from app.adk_docs_updater.agent import root_agent as docs_updater_agent
+from app.adk_docs_updater.agent import weil_root_agent
 
 root_agent = docs_updater_agent
 
-app = App(root_agent=root_agent, name="app")
+app = weil_root_agent.app()
