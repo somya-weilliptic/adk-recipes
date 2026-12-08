@@ -81,7 +81,7 @@ async def main():
     print("=" * 80)
 
     runner = InMemoryRunner(
-        agent=agent.root_agent,
+        agent=agent.app.root_agent,
         app_name=APP_NAME,
     )
 

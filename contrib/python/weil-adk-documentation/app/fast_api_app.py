@@ -56,7 +56,6 @@ AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     try:
         from app.agent import app as adk_app
-        from app.agent import root_agent
     except Exception:
         # The agent's Weil wallet is fetched from Sentinel at import time. If
         # that fails (placeholder identity, Sentinel unreachable) keep serving
@@ -78,7 +77,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.agent_app_name = adk_app.name
     await attach_a2a_routes(
         app,
-        agent=root_agent,
+        agent=adk_app.root_agent,
         runner=runner,
         task_store=InMemoryTaskStore(),
         rpc_path=f"/a2a/{adk_app.name}",

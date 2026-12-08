@@ -97,7 +97,7 @@ def create_root_agent() -> Agent:
 
 
 weil_root_agent = create_root_agent()
-weil_root_agent.setup_secure_a2a()
+# Configure agent hooks and the inbound secured A2A permission scope.
+weil_root_agent.setup_secure_a2a(service=WEIL_SERVICE)
 # ADK loads `app` (checked before `root_agent`), so no separate root_agent.
 app = weil_root_agent.app()
-a2a_app = weil_root_agent.to_secure_a2a(host="127.0.0.1", port=8006)

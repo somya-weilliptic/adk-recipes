@@ -259,7 +259,7 @@ def create_root_agent() -> Agent:
 
 
 weil_root_agent = create_root_agent()
-weil_root_agent.setup_secure_a2a()
-root_agent = weil_root_agent.inner_agent
+# Configure agent hooks and the inbound secured A2A permission scope.
+weil_root_agent.setup_secure_a2a(service=WEIL_ADK_TEAM_SERVICE)
 
 app = weil_root_agent.app()

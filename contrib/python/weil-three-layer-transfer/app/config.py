@@ -24,3 +24,5 @@ WEIL_AGENT_IDENTITY = os.getenv("WEIL_AGENT_IDENTITY", "weil_xxxx")
 AGENT_MODEL = os.getenv("AGENT_MODEL", "openai/gpt-4o")
 
 WEIL_AGENT_SECRET_KEY = os.getenv("WEIL_AGENT_SECRET_KEY")
+
+WEIL_SERVICE = os.getenv("WEIL_SERVICE", "engg.acme")

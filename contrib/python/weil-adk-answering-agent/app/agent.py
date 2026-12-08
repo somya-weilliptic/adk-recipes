@@ -22,8 +22,9 @@ from app.config import (
     WEIL_ADK_TEAM_AGENT_IDENTITY,
     WEIL_ADK_TEAM_AGENT_SECRET_KEY,
     WEIL_ADK_TEAM_MODEL,
+    WEIL_ADK_TEAM_SERVICE,
 )
-from app.gemini_assistant.agent import root_agent as gemini_assistant_agent
+from app.gemini_assistant.agent import app as gemini_assistant_app
 from app.settings import (
     BOT_RESPONSE_LABEL,
     IS_INTERACTIVE,
@@ -146,7 +147,7 @@ IMPORTANT:
                 data_store_id=VERTEXAI_DATASTORE_ID,
                 bypass_multi_tools_limit=True,
             ),
-            AgentTool(gemini_assistant_agent),
+            AgentTool(gemini_assistant_app.root_agent),
             get_discussion_and_comments,
             add_comment_to_discussion,
             add_label_to_discussion,
@@ -156,7 +157,7 @@ IMPORTANT:
 
 
 weil_root_agent = create_root_agent()
-weil_root_agent.setup_secure_a2a()
-root_agent = weil_root_agent.inner_agent
+# Configure agent hooks and the inbound secured A2A permission scope.
+weil_root_agent.setup_secure_a2a(service=WEIL_ADK_TEAM_SERVICE)
 
 app = weil_root_agent.app()

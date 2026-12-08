@@ -31,7 +31,7 @@ logs.setup_adk_logger(level=logging.DEBUG)
 
 async def main():
     runner = InMemoryRunner(
-        agent=agent.root_agent,
+        agent=agent.app.root_agent,
         app_name=APP_NAME,
     )
     session = await runner.session_service.create_session(

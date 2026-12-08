@@ -33,5 +33,5 @@ def test_agent_runnability(monkeypatch) -> None:
     with patch("weil_wallet.WeilClient.get_agent_wallet", return_value=wallet):
         import app.agent
 
-    assert app.agent.root_agent is not None
+    assert app.agent.app.root_agent is not None
     assert app.agent.app is not None

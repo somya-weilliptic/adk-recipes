@@ -16,7 +16,12 @@ import weil_ai
 from google.adk.agents.llm_agent import Agent
 from google.adk.models.lite_llm import LiteLlm
 
-from app.config import AGENT_MODEL, WEIL_AGENT_IDENTITY, WEIL_AGENT_SECRET_KEY
+from app.config import (
+    AGENT_MODEL,
+    WEIL_AGENT_IDENTITY,
+    WEIL_AGENT_SECRET_KEY,
+    WEIL_SERVICE,
+)
 
 # --- Leaf Agent (Grandchild) ---
 translator_agent = Agent(
@@ -68,8 +73,7 @@ def create_root_agent() -> Agent:
 
 
 weil_root_agent = create_root_agent()
-weil_root_agent.setup_secure_a2a()
-root_agent = weil_root_agent.inner_agent
-a2a_app = weil_root_agent.to_secure_a2a(host="127.0.0.1", port=8005)
+# Configure agent hooks and the inbound secured A2A permission scope.
+weil_root_agent.setup_secure_a2a(service=WEIL_SERVICE)
 
 app = weil_root_agent.app()

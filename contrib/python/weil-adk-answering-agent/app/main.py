@@ -197,7 +197,7 @@ async def main():
     print(f"Will try to answer discussions: {discussion_numbers}...")
 
     runner = InMemoryRunner(
-        agent=agent.root_agent,
+        agent=agent.app.root_agent,
         app_name=APP_NAME,
     )
 

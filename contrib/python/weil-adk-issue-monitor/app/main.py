@@ -23,7 +23,7 @@ from google.adk.cli.utils import logs
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 
-from app.agent import root_agent
+from app.agent import app as adk_app
 from app.settings import (
     BOT_ALERT_SIGNATURE,
     BOT_NAME,
@@ -207,7 +207,7 @@ async def main() -> int:
     logger.info(f"Found {total_count} issues to process.")
 
     # Initialize the runner ONCE for the entire run
-    runner = InMemoryRunner(agent=root_agent, app_name=APP_NAME)
+    runner = InMemoryRunner(agent=adk_app.root_agent, app_name=APP_NAME)
 
     audited_count = 0
     skipped_count = 0

@@ -18,13 +18,14 @@ ROLL_AGENT_SECRET_KEY = os.getenv("ROLL_AGENT_SECRET_KEY")
 PRIME_AGENT_SECRET_KEY = os.getenv("PRIME_AGENT_SECRET_KEY")
 ROOT_AGENT_SECRET_KEY = os.getenv("ROOT_AGENT_SECRET_KEY")
 
-WEIL_IT_SERVICE = os.getenv("WEIL_IT_SERVICE", "it.acme")
-WEIL_HR_SERVICE = os.getenv("WEIL_HR_SERVICE", "hr.acme")
+WEIL_SERVICE = os.getenv("WEIL_SERVICE", "engg.acme")
+ROLL_TOOL_SERVICE = os.getenv("ROLL_TOOL_SERVICE", "engg.acme")
+PRIME_TOOL_SERVICE = os.getenv("PRIME_TOOL_SERVICE", "engg.acme")
 AGENT_MODEL = os.getenv("AGENT_MODEL", "openai/gpt-4o")
 
 
 # --- Roll Die Sub-Agent ---
-@weil_ai.secured_user("it.acme")
+@weil_ai.secured_user(ROLL_TOOL_SERVICE)
 async def roll_die(sides: int) -> int:
     """Roll a die and return the rolled result."""
     if "PYTEST_CURRENT_TEST" in os.environ:
@@ -61,7 +62,7 @@ weil_roll_agent = create_roll_agent()
 
 
 # --- Prime Check Sub-Agent ---
-@weil_ai.secured_user("hr.acme")
+@weil_ai.secured_user(PRIME_TOOL_SERVICE)
 async def check_prime(nums: list[int]) -> str:
     """Check if a given list of numbers are prime."""
     primes = set()
@@ -191,9 +192,8 @@ def create_root_agent() -> Agent:
 
 
 weil_root_agent = create_root_agent()
-weil_root_agent.setup_secure_a2a(service="finance.acme")
+# Configure agent hooks and the inbound secured A2A permission scope.
+weil_root_agent.setup_secure_a2a(service=WEIL_SERVICE)
 
-root_agent = weil_root_agent.inner_agent
-a2a_app = weil_root_agent.to_secure_a2a(host="127.0.0.1", port=8001)
 
 app = weil_root_agent.app()

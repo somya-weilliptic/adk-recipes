@@ -27,6 +27,7 @@ from app.config import (
     WEIL_ADK_TEAM_AGENT_IDENTITY,
     WEIL_ADK_TEAM_AGENT_SECRET_KEY,
     WEIL_ADK_TEAM_MODEL,
+    WEIL_ADK_TEAM_SERVICE,
 )
 
 VERTEXAI_DATASTORE_ID = os.environ.get("VERTEXAI_DATASTORE_ID")
@@ -107,7 +108,7 @@ def create_root_agent() -> LlmAgent:
 
 
 weil_root_agent = create_root_agent()
-weil_root_agent.setup_secure_a2a()
-root_agent = weil_root_agent.inner_agent
+# Configure agent hooks and the inbound secured A2A permission scope.
+weil_root_agent.setup_secure_a2a(service=WEIL_ADK_TEAM_SERVICE)
 
 app = weil_root_agent.app()

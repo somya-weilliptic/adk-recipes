@@ -96,7 +96,7 @@ async def main():
     else:
         # Fresh run
         runner = Runner(
-            agent=agent.root_agent,
+            agent=agent.app.root_agent,
             app_name=APP_NAME,
             session_service=session_service,
         )

@@ -29,7 +29,7 @@ async def main():
     app_name = "adk_pr_app"
     user_id_1 = "adk_pr_user"
     runner = InMemoryRunner(
-        agent=agent.root_agent,
+        agent=agent.app.root_agent,
         app_name=app_name,
     )
     session_11 = await runner.session_service.create_session(
@@ -51,7 +51,7 @@ async def main():
                 and event.content.parts
                 and event.content.parts[0].text
             ):
-                if event.author == agent.root_agent.name:
+                if event.author == agent.app.root_agent.name:
                     final_agent_response_parts.append(
                         event.content.parts[0].text
                     )

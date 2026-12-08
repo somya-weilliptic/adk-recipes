@@ -21,7 +21,7 @@ from google.adk.cli.utils import logs
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 
-from app.agent import root_agent
+from app.agent import app as adk_app
 from app.settings import (
     CONCURRENCY_LIMIT,
     OWNER,
@@ -67,7 +67,7 @@ async def process_single_issue(issue_number: int) -> tuple[float, int, bool]:
     logger.debug(f"#{issue_number}: Initializing runner and session.")
 
     try:
-        runner = InMemoryRunner(agent=root_agent, app_name=APP_NAME)
+        runner = InMemoryRunner(agent=adk_app.root_agent, app_name=APP_NAME)
         session = await runner.session_service.create_session(
             user_id=USER_ID, app_name=APP_NAME
         )
